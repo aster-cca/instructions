@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remote name="aosp" fetch=".." review="https://android-review.googlesource.com/" />
+  <default remote="aosp" revision="main-kernel-build-2024" sync-j="4" />
+  <project name="kernel/build" path="build/kernel" groups="ddk" revision="4530052fb2b70092039248e9bb3da4339d9610c3">
+    <linkfile src="kleaf/bazel.sh" dest="tools/bazel" />
+    <linkfile src="kleaf/bazel.WORKSPACE" dest="WORKSPACE" />
+    <linkfile src="kleaf/bzlmod/bazel.MODULE.bazel" dest="MODULE.bazel" />
+    <linkfile src="kleaf/bzlmod/bazel.WORKSPACE.bzlmod" dest="WORKSPACE.bzlmod" />
+  </project>
+  <project name="kernel/common" path="common" revision="d935b76160427b97413558a9004955318cfea148" />
+  <project name="kernel/common-modules/virtual-device" path="common-modules/virtual-device" revision="8ffb4ae67d05afdde3a2740f76068f0805e0b3e6" />
+  <project name="kernel/configs" revision="7de932a4b942d7e7677b0116a2e257e050163bb9" />
+  <project name="kernel/prebuilts/build-tools" path="prebuilts/kernel-build-tools" groups="ddk" clone-depth="1" revision="b46264b70e3cdf70d08c9ae2df6ea3002b242ebc" />
+  <project name="kernel/tests" revision="b46b107f40a525386657729465fefac179fc5404" />
+  <project name="platform/build/bazel_common_rules" path="build/bazel_common_rules" groups="ddk" revision="212bca45fa9e280adc98081483f649814baf4b61" />
+  <project name="platform/external/bazel-skylib" path="external/bazel-skylib" groups="ddk-external" revision="6b103c40d8113f001475d5e13672922ef2aa0e5a" />
+  <project name="platform/external/bazelbuild-apple_support" path="external/bazelbuild-apple_support" groups="ddk-external" revision="f6003e1e3763f8aad9fb9acae79cfa5fff9ae988" />
+  <project name="platform/external/bazelbuild-bazel-central-registry" path="external/bazelbuild-bazel-central-registry" groups="ddk-external" revision="7018452ffac4fc070b29d5c5c872bac3c746a06a" />
+  <project name="platform/external/bazelbuild-platforms" path="external/bazelbuild-platforms" groups="ddk-external" revision="04d937168075c80205c96f31752000e9de759adb" />
+  <project name="platform/external/bazelbuild-rules_cc" path="external/bazelbuild-rules_cc" groups="ddk-external" revision="5d626dcf48e0e97933b48456a86966971799c9e9" />
+  <project name="platform/external/bazelbuild-rules_java" path="external/bazelbuild-rules_java" groups="ddk-external" revision="8e548c7053dffd1717d565f0409a88992f401da1" />
+  <project name="platform/external/bazelbuild-rules_license" path="external/bazelbuild-rules_license" groups="ddk-external" revision="f578df4fd057ffe2023728444759535685631548" />
+  <project name="platform/external/bazelbuild-rules_pkg" path="external/bazelbuild-rules_pkg" groups="ddk-external" revision="632ab98c81cf295750dc096142d4ca76264084bc" />
+  <project name="platform/external/bazelbuild-rules_python" path="external/bazelbuild-rules_python" groups="ddk-external" revision="f71847ac898655b67634bb14e77a7408c4fb5e00" />
+  <project name="platform/external/libcap" path="external/libcap" revision="8729338c078737da57a8b63ee88016799dfb4cdb" />
+  <project name="platform/external/libcap-ng" path="external/libcap-ng" revision="2bcc92ae19481dd2b8d3ce3abdfbbee49261abe6" />
+  <project name="platform/external/lz4" path="external/lz4" groups="ddk" revision="124599333514066524f55f5f41fbf0d46212e598" />
+  <project name="platform/external/pigz" path="external/pigz" groups="ddk" revision="9bc9fa17d499ddde88b77820f6d063e16c0cdd42" />
+  <project name="platform/external/python/absl-py" path="external/python/absl-py" groups="ddk-external" revision="9ae5a78fc57c3cd539398373ae39601a8b923e62" />
+  <project name="platform/external/toybox" path="external/toybox" groups="ddk" revision="91f90361fc563025e6d152d68d2072109500d602" />
+  <project name="platform/external/zlib" path="external/zlib" groups="ddk" revision="b34cd2e4371556e913ad9801a924a891c74d1463" />
+  <project name="platform/external/zopfli" path="external/zopfli" groups="ddk" revision="36c79f00e5229800d2aaa13fc42c301ec8ef1153" />
+  <project name="platform/prebuilts/asuite" path="prebuilts/asuite" clone-depth="1" revision="659188034e89b2456c4cea7e38c80c28589dafa5" />
+  <project name="platform/prebuilts/build-tools" path="prebuilts/build-tools" groups="ddk" clone-depth="1" revision="5c0b50c49d7c958c05cd3050e43f4772003df800" />
+  <project name="platform/prebuilts/clang-tools" path="prebuilts/clang-tools" clone-depth="1" revision="1634c6a556d1f2c24897bf74156c6449486e8941" />
+  <project name="platform/prebuilts/clang/host/linux-x86" path="prebuilts/clang/host/linux-x86" groups="ddk" clone-depth="1" revision="7061673283909f372f4938e45149d23bd10cbd40" />
+  <project name="platform/prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.17-4.8" path="prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.17-4.8" groups="ddk" clone-depth="1" revision="739d8a41b6096d384338a62995a04739aff8693d" />
+  <project name="platform/prebuilts/jdk/jdk11" path="prebuilts/jdk/jdk11" clone-depth="1" revision="c6c90521b7c317f13d41bbd9336a8d45ee202cec" />
+  <project name="platform/prebuilts/rust" path="prebuilts/rust" clone-depth="1" revision="442511af884f074018466f85b4daadd4b0ac0050" />
+  <project name="platform/system/tools/mkbootimg" path="tools/mkbootimg" revision="f5c284e8998dd8a085cf027bb518b6c2b84cf744" />
+  <project name="platform/tools/tradefederation/prebuilts" path="prebuilts/tradefed" clone-depth="1" revision="fddb4c6cb91a580ee1f06536b8b5de15e98af638" />
+  <project name="toolchain/prebuilts/ndk/r26" path="prebuilts/ndk-r26" groups="ddk" clone-depth="1" revision="abad5cbde7eb9684e37d7569810743a8a34826af" />
+  <superproject name="kernel/superproject" revision="common-android15-6.6" />
+</manifest>
