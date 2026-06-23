@@ -8,6 +8,23 @@ Please be aware that this guide is preliminary, and the source code is highly ex
 
 In case you want to raise an issue with the project or any part of the source code, please report it the central [issue git](https://github.com/aster-cca/issues) for the overall Aster project.
 
+## Demo
+Before you get started, see Aster in action.
+This demo integrates into Android Virtualization Framework (AVF) and boots a protected VM (pVM) with Aster/ Arm CCA instead of protected KVM (pKVM).
+
+>
+> microdroid_manager[54]: started.  
+> microdroid_manager[54]: payload verification successful.  
+> microdroid_manager[54]: Saved data is verified.  
+> microdroid_manager[54]: DICE derivation for payload  
+> microdroid_manager[54]: executing main task Task { type_: MicrodroidLauncher, command: "MicrodroidTestNativeLib.so", args: ["hello", "microdroid"] }  
+>  
+> Hello Microdroid  
+>   
+<a href="https://asciinema.org/a/t7I7DaCRLl8O4ncE" target="_blank">
+<img width="1009" height="653" alt="image" src="https://github.com/user-attachments/assets/4737c5d0-f412-43f6-b36b-e945bc6a5e1f" />
+</a>
+
 ## Prerequisites
 
 We recommend to use a fresh installation of Ubuntu 24.04 on a machine that is not your primary device. At least 500GB of flash memory should be available to keep the source files and binaries. We recommend a machine with at least 64GB of DRAM memory for building. 
