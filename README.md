@@ -10,7 +10,7 @@ In case you want to raise an issue with the project or any part of the source co
 
 ## Demo
 Before you get started, see Aster in action.
-This demo integrates into the Android Virtualization Framework (AVF) and boots a protected VM (pVM) with Aster/ Arm CCA instead of protected KVM (pKVM).
+This demo integrates into the Android Virtualization Framework (AVF) on Android 13 and boots a protected VM (pVM) with Aster/ Arm CCA instead of protected KVM (pKVM).
 
 >
 > microdroid_manager[54]: started.  
