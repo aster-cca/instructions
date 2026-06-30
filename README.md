@@ -27,7 +27,7 @@ This demo integrates into the Android Virtualization Framework (AVF) on Android 
 
 ## Prerequisites
 
-We recommend to use a fresh installation of Ubuntu 24.04 on a machine that is not your primary device. At least 500GB of flash memory should be available to keep the source files and binaries. We recommend a machine with at least 64GB of DRAM memory for building. 
+We recommend using a fresh installation of Ubuntu 24.04 on a machine that is not your primary device. At least 500GB of flash memory should be available to keep the source files and binaries. We recommend a machine with at least 64GB of DRAM memory for building. 
 
 Be aware that both building and running the project will be very slow. We recommend reading the entire guide before getting started.
 
@@ -73,7 +73,7 @@ mkdir -p /home/cca/android/aosp
 cd /home/cca/android/aosp
 ```
 
-For the next steps: should for any of the fetched sources there be an error regarding that some sources were not syncable: this is okay, because we will replace them anyways later with our own sources.
+For the next steps: should for any of the fetched sources there be an error regarding that some sources were not syncable: this is okay, because we will replace them anyway later with our own sources.
 
 Then init and sync the repo with our manifest:
 
@@ -115,7 +115,7 @@ cd /home/cca/andoid/kernel15-660/prebuilts/rust/linux-x86/
 mv 1.73.0b 1.73.0
 ```
 
-Additionally, the source code folder needs some empty folder in which it will later copy in the binaries so AOSP finds them. We will create them now:
+Additionally, the source code folder needs some empty folder in which it will later copy in the binaries, so AOSP finds them. We will create them now:
 
 ```bash
 cd /home/ubuntu/cca/android/aosp/kernel/prebuilts
@@ -259,7 +259,7 @@ chmod +x ./setup-toolchain.sh
 This should conclude the preparation steps for compiling AOSP vanilla.
 
 ### Initial compilation of AOSP
-We provide scripts that help with compiling the sources, located under the scripts subdirectory in this git.
+We provide scripts that help with compiling the sources, located under the `scripts` subdirectory in this git.
 
 First, ensure that all scripts are executable:
 ```bash
@@ -284,7 +284,7 @@ Be aware that during compilation (especially of AOSP), the console might crash w
 
 ### Initial Start
 
-After syncing and compiling the sources, it would be good to verify that everything boots up well. For this purpose, open two console windows. In one of them launch the script `./run_aosp13.sh`, and in the other one `./helper_telnet.sh`. Launch a VNC client and connect to `localhost:5900`. Wait until AOSP boots and you see the Android main menu in the VNC client.
+After syncing and compiling the sources, it would be good to verify that everything boots up well. For this purpose, open two console windows. In one of them launch the script `./run_aosp13.sh`, and in the other one `./helper_telnet.sh`. Launch a VNC client and connect to `localhost:5900`. Wait until AOSP boots, and you see the Android main menu in the VNC client.
 
 We provide a more elaborate explanation later under [Part 3](#launching-aosp-full-guide).
 
@@ -312,7 +312,7 @@ cd /home/ubuntu/cca/android/aosp/packages/modules/Virtualization
 git checkout origin/aster -b aster
 ```
 
-Next, we need to fetch the microdroid kernel, and incorporate our changes and fix the rust version:
+Next, we need to fetch the Microdroid kernel, and incorporate our changes and fix the rust version:
 ```bash
 mkdir -p /home/ubuntu/cca/android/kernel15-660-microdroid
 cd /home/ubuntu/cca/android/kernel15-660-microdroid
@@ -352,18 +352,19 @@ cd /home/cca/instructions/scripts
 After checking out the new sources we are nearly ready to launch pVMs in realm world. First, we introduce how to launch the setup with or without bare metal debugging, how to connect to the AOSP console with ADB. Afterwards, we will show how to install the microdroid app and the bootloader for launching the pVMs.
 
 ### Launching AOSP (full guide)
-In total, we need at least 2 consoles and one VNC client. The first console contains the qemu output, another one opens a telnet connection to get the Android source code output. the VNC client renders the Android GUI. Additionally it is possible to attach a debugger (gdb) to Qemu, which ould require a 3rd console.
+In total, we need at least 2 consoles and one VNC client. The first console contains the Qemu output, another one opens a telnet connection to get the Android source code output. The VNC client renders the Android GUI. Additionally, it is possible to attach a debugger (gdb) to Qemu, which would require a 3rd console.
 
 
 Console 1, Qemu:
 ```bash
-[for regular execution w/o Aster]
+# for regular execution w/o Aster
 ./run_aosp13.sh
-[or, for execution with debugger support w/o Aster]
+# or, for execution with debugger support w/o Aster
 ./run_aosp13_debug.sh
-[for regular execution w/ Aster]
+
+# for regular execution w/ Aster
 ./run_aosp13_aster.sh
-[or, for execution with debugger support w/ Aster]
+# or, for execution with debugger support w/ Aster
 ./run_aosp13_debug_aster.sh
 ```
 
@@ -397,9 +398,9 @@ adb shell
 
 ### Final pVM preparations
 
-To launch pVMs, we need to install Microdroid app and the bootloader while the Aster-modified AOSP is running. Therefore start AOSP for Aster in non-debug mode as described above.
+To launch pVMs, we need to install Microdroid app and the bootloader while the Aster-modified AOSP is running. Therefore, start AOSP for Aster in non-debug mode as described above.
 
-Compile and install microdroid test app as follows:
+Compile and install Microdroid test app as follows:
 ```bash
 cd /home/cca/instructions/scripts
 ./build_microdroid_java_demo.sh
@@ -407,7 +408,7 @@ cd /home/cca/instructions/scripts
 
 You will notice during installation that incremental installation is not functional which is why the installer performs a streamed install. This is normal and expected.
 
-Next we need to install the bootloader. For this, eexecute the following two commands:
+Next we need to install the bootloader. For this, execute the following two commands:
 
 ```bash
 ./build_uboot.sh
@@ -418,11 +419,11 @@ This should complete the preparations for launching pVMs in realm mode.
 
 ### Launch pVMs
 
-pVMs can be launched wither through the GUI or via the console. We recommend using using the console, as the UI performance is not great. Therefore, we have prepared a script that can initiate the launch from the host. In a new console, switch into the scripts folder and execute `./run_vm_app.sh`. 
+pVMs can be launched either through the GUI or via the console. We recommend using the console, as the UI performance is not great. Therefore, we have prepared a script that can initiate the launch from the host. In a new console, switch into the scripts folder and execute `./run_vm_app.sh`. 
 
-You will notice outputs in the telnet console from the RMM and / or TFA, e.g., when IPA state changes. In our experience booting the pVM is extremely slow in the emulation. The output might appear unresponsive, but should eventially continue. First, you should be able to see uboot output in the console you launched the above script from. After a short while it should continue with uboot initialization and after a longer time, there shold be a bootlog of the kernel (the output stayed for us for a long time on `SMC_RSI_IPA_STATE_SET: 0x9c000000 to 0xa0000000`). 
+You will notice outputs in the telnet console from the RMM and / or TFA, e.g., when IPA state changes. In our experience booting the pVM is extremely slow in the emulation. The output might appear unresponsive, but should eventually continue. First, you should be able to see uboot output in the console you launched the above script from. After a short while it should continue with uboot initialization and after a longer time, there should be a bootlog of the kernel (the output stayed for us for a long time on `SMC_RSI_IPA_STATE_SET: 0x9c000000 to 0xa0000000`). 
 
-Eventually, the pVM should execute the microdroid test app payload. Note that sometimes the execution of the payload seems to be unsuccessful. This seems to be due to some timeouts that occured because of the long pVM boot time. 
+Eventually, the pVM should execute the Microdroid test app payload. Note that sometimes the execution of the payload seems to be unsuccessful. This seems to be due to some timeouts that occurred because of the long pVM boot time. 
 
 
 ## Disclaimer
