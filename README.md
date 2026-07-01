@@ -157,16 +157,16 @@ git checkout origin/vanilla -b vanilla
 
 Virtual devices and prebuilts (where necessary):
 ```bash
-cd /home/ubuntu/cca/android/aosp/device/generic/
-rm -rf ./goldfish
-rm -rf ./cuttlefish
-rm -rf ./cuttlefish_prebuilts
-git clone https://github.com/aster-cca/aosp-device-generic-goldfish goldfish
-git clone https://github.com/aster-cca/aosp-device-generic-cuttlefish cuttlefish
-git clone https://github.com/aster-cca/aosp-device-generic-cuttlefish__prebuilts cuttlefish_prebuilts
-cd goldfish
+cd /home/ubuntu/cca/android/aosp/device/
+rm -rf ./generic/goldfish
+rm -rf ./google/cuttlefish
+rm -rf ./google/cuttlefish_prebuilts
+git clone https://github.com/aster-cca/aosp-device-generic-goldfish generic/goldfish
+git clone https://github.com/aster-cca/aosp-device-google-cuttlefish google/cuttlefish
+git clone https://github.com/aster-cca/aosp-device-google-cuttlefish__prebuilts google/cuttlefish_prebuilts
+cd ./generic/goldfish
 git checkout origin/vanilla -b vanilla
-cd ../cuttlefish
+cd ../../google/cuttlefish
 git checkout origin/vanilla -b vanilla
 cd ../cuttlefish_prebuilts
 git checkout origin/vanilla -b vanilla
@@ -191,11 +191,12 @@ git checkout origin/vanilla -b vanilla
 ```
 
 Kernel Prebuilts:
+These are provided in a compressed zip due to file size limitations with github. In the following, we fetch and extract it/
 ```bash
-cd cd /home/ubuntu/cca/android/aosp/kernel/prebuilts
-git clone https://github.com/aster-cca/aosp-kernel-prebuilts-cca cca
-cd cca
-git checkout origin/vanilla -b vanilla
+cd /home/ubuntu/cca
+mkdir -p /home/ubuntu/cca/android/aosp/kernel/prebuilts/cca
+wget https://github.com/aster-cca/aosp-kernel-prebuilts-cca/releases/download/v1.0.0/aosp-kernel-prebuilts-cca.zip 
+unzip aosp-kernel-prebuilts-cca.zip -d /home/ubuntu/cca/android/aosp/kernel/prebuilts/cca/
 ```
 
 ### Get Firmware, Bootloader, Toolchain, and Qemu:
@@ -329,6 +330,7 @@ mv 1.73.0b 1.73.0
 ```
 
 **TODO** sync virtual device as well!
+**TODO** add as branch to host kernel instead of git duplicate
 
 ### Rebuild parts with Aster changes
 
@@ -352,7 +354,7 @@ cd /home/cca/instructions/scripts
 After checking out the new sources we are nearly ready to launch pVMs in realm world. First, we introduce how to launch the setup with or without bare metal debugging, how to connect to the AOSP console with ADB. Afterwards, we will show how to install the microdroid app and the bootloader for launching the pVMs.
 
 ### Launching AOSP (full guide)
-In total, we need at least 2 consoles and one VNC client. The first console contains the Qemu output, another one opens a telnet connection to get the Android source code output. The VNC client renders the Android GUI. Additionally, it is possible to attach a debugger (gdb) to Qemu, which would require a 3rd console.
+In total, we need at least 2 consoles and one VNC client. The first console contains the Qemu output, another one opens a telnet connection to get the Android console output. The VNC client renders the Android GUI. Additionally, it is possible to attach a debugger (gdb) to Qemu, which would require a 3rd console.
 
 
 Console 1, Qemu:
@@ -385,14 +387,14 @@ Booting up AOSP takes a long time (approx 10-20 minutes). The VNC client will on
 
 ### Connect with AOSP console
 
-Although the telnet console already exposes a console interface, it lacks support for certain commands, which would only be available with an adb connection. For this purpose, the setup supports connection with adb.
+Although the telnet already exposes a console interface to Android, it lacks support for certain commands, which would only be available with an adb connection. For this purpose, we will connect to the emulator via adb in the following.
 
-Theoretically, the device should show up under `adb devices -l` after booting. However, adb does not correctly detect Qeu restarts. For this purpose, execute the following commands:
+Theoretically, the emulated device should show up under `adb devices -l` after booting. However, adb does not correctly detect Qemu restarts. Therefore, to reset adb, execute the following commands:
 
 ```bash
 adb kill-server
-adb devices -l [It should show Qemu, but as offline]
-adb devices -l [Qemu should now be online and ready]
+adb devices -l   # It should show the Qemu device, but as offline
+adb devices -l   # The Qemu device should now be online and ready
 adb shell
 ```
 
